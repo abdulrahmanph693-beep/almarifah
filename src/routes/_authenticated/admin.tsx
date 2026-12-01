@@ -23,6 +23,7 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { SectionManager } from "@/components/section-manager";
+import { EditorialBoardManager } from "@/components/editorial-board-manager";
 import { useCategories } from "@/lib/categories";
 import { CoverImagePicker } from "@/components/cover-image-picker";
 import { generateCoverImage } from "@/lib/cover-image.functions";
@@ -298,6 +299,7 @@ function AdminDesk() {
           </TabsTrigger>
           <TabsTrigger value="rejected">Returned ({byStatus("rejected").length})</TabsTrigger>
           <TabsTrigger value="sections">Sections</TabsTrigger>
+          <TabsTrigger value="editorial-board">Editorial board</TabsTrigger>
           <TabsTrigger value="accounts">Accounts ({accountsQuery.data?.length ?? 0})</TabsTrigger>
         </TabsList>
 
@@ -421,6 +423,10 @@ function AdminDesk() {
 
         <TabsContent value="sections" className="mt-8">
           <SectionManager />
+        </TabsContent>
+
+        <TabsContent value="editorial-board" className="mt-8">
+          <EditorialBoardManager />
         </TabsContent>
 
         <TabsContent value="write" className="mt-8">

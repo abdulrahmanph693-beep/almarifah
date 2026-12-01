@@ -1,4 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -25,6 +27,20 @@ export const Route = createFileRoute("/about")({
 });
 
 function AboutPage() {
+  const { data: editors = [] } = useQuery({
+    queryKey: ["editorial-members-public"],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("editorial_members")
+        .select("id, full_name, role_title, section, bio, photo_data")
+        .eq("active", true)
+        .order("position", { ascending: true })
+        .order("full_name", { ascending: true });
+      if (error) throw error;
+      return data ?? [];
+    },
+  });
+
   return (
     <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
       <span className="eyebrow">About</span>
@@ -85,6 +101,36 @@ function AboutPage() {
           Almuasir – Where Knowledge Meets Thought, and Thought Finds Expression.
         </blockquote>
       </div>
+
+      {editors.length > 0 && (
+        <section aria-labelledby="editorial-board-heading" className="mt-16 border-t border-border pt-10">
+          <div className="rule-accent mb-8">
+            <span className="eyebrow">Our people</span>
+            <h2 id="editorial-board-heading" className="mt-2 font-serif text-3xl">
+              Editorial Board
+            </h2>
+          </div>
+          <div className="divide-y divide-border">
+            {editors.map((editor) => (
+              <article key={editor.id} className="grid gap-4 py-6 sm:grid-cols-[5rem_minmax(0,1fr)] sm:items-start">
+                {editor.photo_data ? (
+                  <img src={editor.photo_data} alt={editor.full_name} className="size-20 rounded-full border border-border object-cover" />
+                ) : (
+                  <div aria-hidden="true" className="flex size-20 items-center justify-center rounded-full bg-muted font-serif text-xl text-muted-foreground">
+                    {editor.full_name.trim().split(/\s+/).slice(0, 2).map((part) => part[0]?.toUpperCase()).join("")}
+                  </div>
+                )}
+                <div>
+                  <p className="eyebrow">{editor.section}</p>
+                  <h3 className="mt-1 font-serif text-2xl">{editor.full_name}</h3>
+                  {editor.role_title && <p className="mt-1 text-sm font-medium text-accent">{editor.role_title}</p>}
+                  {editor.bio && <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">{editor.bio}</p>}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }
