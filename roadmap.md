@@ -1,3 +1,3 @@
-- [ ] Add an admin-managed editorial directory with portrait uploads.
-- [ ] Show active editors and their sections on About Us.
-- [ ] Verify admin management, public display, and project checks.
+- [x] Add an admin-managed editorial directory with portrait uploads.
+- [x] Show active editors and their sections on About Us.
+- [x] Verify admin management, public display, and project checks.
