@@ -11,25 +11,8 @@ type Comment = {
   flagged?: boolean;
 };
 
-const seed: Comment[] = [
-  {
-    id: 1,
-    name: "Hana Idris",
-    date: "3 days ago",
-    body: "The third pass you describe is exactly what I lost during years of skimming. I've started rereading one essay a week and the difference is real.",
-    likes: 12,
-  },
-  {
-    id: 2,
-    name: "Daniel Okoye",
-    date: "1 day ago",
-    body: "I'd push back gently: some difficulty is just poor editing wearing a scholar's coat. The distinction matters.",
-    likes: 7,
-  },
-];
-
 export function Comments() {
-  const [comments, setComments] = useState(seed);
+  const [comments, setComments] = useState<Comment[]>([]);
   const [name, setName] = useState("");
   const [body, setBody] = useState("");
 
@@ -39,9 +22,7 @@ export function Comments() {
         <MessageSquare className="h-5 w-5 text-accent" aria-hidden />
         Discussion ({comments.length})
       </h2>
-      <p className="mt-2 text-sm text-muted-foreground">
-        Comments are moderated. Disagreement is welcome; contempt is not.
-      </p>
+      <p className="mt-2 text-sm text-muted-foreground">Share a thoughtful response.</p>
 
       <form
         className="mt-6 space-y-3 rounded-md border border-border bg-card p-5"
@@ -91,6 +72,11 @@ export function Comments() {
       </form>
 
       <ul className="mt-8 space-y-6">
+        {comments.length === 0 && (
+          <li className="border-b border-border pb-6 text-sm text-muted-foreground">
+            No comments yet. Be the first to share your thoughts.
+          </li>
+        )}
         {comments.map((c) => (
           <li key={c.id} className="border-b border-border pb-6 last:border-0">
             <div className="flex items-center gap-3">
