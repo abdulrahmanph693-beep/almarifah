@@ -5,6 +5,7 @@ import { Clock, Copy, Facebook, Linkedin, MessageCircle, Twitter } from "lucide-
 import { toast } from "sonner";
 import { ArticleCard } from "@/components/article-card";
 import { Comments } from "@/components/comments";
+import { Button } from "@/components/ui/button";
 import {
   formatDate,
   postBySlug,
@@ -19,6 +20,19 @@ import {
   relatedWorks,
   worksToPosts,
 } from "@/lib/works";
+
+const followedAuthorsStorageKey = "almuasir-followed-authors";
+
+function readFollowedAuthors() {
+  try {
+    const stored: unknown = JSON.parse(localStorage.getItem(followedAuthorsStorageKey) ?? "[]");
+    return Array.isArray(stored)
+      ? stored.filter((slug): slug is string => typeof slug === "string")
+      : [];
+  } catch {
+    return [];
+  }
+}
 
 export const Route = createFileRoute("/article/$slug")({
   loader: async ({ params, context }) => {
@@ -133,12 +147,33 @@ function ArticlePage() {
   const workPosts = worksToPosts(workRows);
 
   const author = resolveAuthor(post);
+  const [followedAuthors, setFollowedAuthors] = useState<string[]>([]);
   const progress = useReadingProgress();
   const related = post.authorName
     ? relatedWorks(post, workPosts)
     : relatedPosts(post);
   const isPoem = post.section === "poetry";
   const stanzas = poemStanzas(post);
+
+  useEffect(() => {
+    setFollowedAuthors(readFollowedAuthors());
+  }, []);
+
+  const isFollowing = followedAuthors.includes(author.slug);
+
+  function toggleFollow() {
+    const nextFollowedAuthors = isFollowing
+      ? followedAuthors.filter((slug) => slug !== author.slug)
+      : [...followedAuthors, author.slug];
+
+    try {
+      localStorage.setItem(followedAuthorsStorageKey, JSON.stringify(nextFollowedAuthors));
+      setFollowedAuthors(nextFollowedAuthors);
+      toast.success(isFollowing ? `Unfollowed ${author.name}` : `Following ${author.name}`);
+    } catch {
+      toast.error("Your follow could not be saved in this browser.");
+    }
+  }
 
   return (
     <div className={isPoem ? "ambient-poetry" : undefined}>
@@ -185,13 +220,16 @@ function ArticlePage() {
                 </span>
               </p>
             </div>
-            <button
+            <Button
               type="button"
-              onClick={() => toast.success(`Following ${author.name}`)}
-              className="ml-auto rounded-full border border-accent px-4 py-1.5 text-xs font-medium text-accent transition-colors hover:bg-accent hover:text-accent-foreground"
+              variant="outline"
+              size="sm"
+              aria-pressed={isFollowing}
+              onClick={toggleFollow}
+              className="ml-auto rounded-full border-accent px-4 text-xs text-accent hover:bg-accent hover:text-accent-foreground"
             >
-              Follow
-            </button>
+              {isFollowing ? "Following" : "Follow"}
+            </Button>
           </div>
         </header>
 
