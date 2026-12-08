@@ -35,6 +35,8 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
       },
       { property: "og:title", content: "Your contributor profile — Almuasir" },
       { property: "og:description", content: "Track your submissions to Almuasir." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Dashboard,

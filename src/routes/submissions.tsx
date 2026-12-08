@@ -14,6 +14,8 @@ export const Route = createFileRoute("/submissions")({
       },
       { property: "og:title", content: "Submissions — Almuasir" },
       { property: "og:description", content: "Submit an essay or poem to Almuasir." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { property: "og:url", content: "/submissions" },
     ],
     links: [{ rel: "canonical", href: "/submissions" }],

@@ -19,6 +19,8 @@ export const Route = createFileRoute("/genres")({
       },
       { property: "og:title", content: "Seerah & Tawheed — Almuasir" },
       { property: "og:description", content: "Seerah and Tawheed: the life of the Prophet and the oneness of God." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { property: "og:url", content: "/genres" },
     ],
     links: [{ rel: "canonical", href: "/genres" }],

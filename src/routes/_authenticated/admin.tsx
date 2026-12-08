@@ -58,6 +58,8 @@ export const Route = createFileRoute("/_authenticated/admin")({
       },
       { property: "og:title", content: "Editor desk — Almuasir" },
       { property: "og:description", content: "Editorial review and publishing controls." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: AdminDesk,

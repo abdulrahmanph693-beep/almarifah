@@ -21,6 +21,8 @@ export const Route = createFileRoute("/articles")({
         property: "og:description",
         content: "Long-form essays and analysis on philosophy, history, literature and culture.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { property: "og:url", content: "/articles" },
     ],
     links: [{ rel: "canonical", href: "/articles" }],

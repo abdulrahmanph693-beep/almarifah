@@ -17,6 +17,8 @@ export const Route = createFileRoute("/poetry")({
       },
       { property: "og:title", content: "Poetry — Almuasir" },
       { property: "og:description", content: "Verse, translation and the music of language." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { property: "og:url", content: "/poetry" },
     ],
     links: [{ rel: "canonical", href: "/poetry" }],

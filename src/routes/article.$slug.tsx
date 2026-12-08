@@ -46,7 +46,15 @@ export const Route = createFileRoute("/article/$slug")({
   head: ({ params, loaderData }) => {
     if (!loaderData) {
       return {
-        meta: [{ title: "Unavailable — Almuasir" }, { name: "robots", content: "noindex" }],
+        meta: [
+          { title: "Unavailable — Almuasir" },
+          { name: "description", content: "This Almuasir article is no longer available." },
+          { property: "og:title", content: "Unavailable — Almuasir" },
+          { property: "og:description", content: "This Almuasir article is no longer available." },
+          { property: "og:type", content: "article" },
+          { name: "twitter:card", content: "summary_large_image" },
+          { name: "robots", content: "noindex" },
+        ],
       };
     }
     const { post } = loaderData;
@@ -59,6 +67,7 @@ export const Route = createFileRoute("/article/$slug")({
         { property: "og:title", content: post.title },
         { property: "og:description", content: post.excerpt },
         { property: "og:type", content: "article" },
+        { name: "twitter:card", content: "summary_large_image" },
         { property: "og:url", content: `/article/${params.slug}` },
         { property: "article:published_time", content: post.date },
       ],

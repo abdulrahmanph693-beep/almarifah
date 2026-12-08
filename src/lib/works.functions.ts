@@ -17,6 +17,11 @@ export type PublishedWorkRow = {
   author_bio: string;
 };
 
+function displayAuthorName(name: string | undefined) {
+  if (name?.trim().toLowerCase() === "abdul rahman ph") return "Admin Desk";
+  return name || "Almuasir Contributor";
+}
+
 /**
  * Public read of published works plus the author name/bio for each.
  * Runs with the publishable key only — RLS restricts this to published
@@ -60,7 +65,7 @@ export const fetchPublishedWorks = createServerFn({ method: "GET" }).handler(asy
     cover_image: s.cover_image,
     published_at: s.published_at,
     created_at: s.created_at,
-    author_name: profiles.get(s.author_id)?.full_name || "Almuasir Contributor",
+    author_name: displayAuthorName(profiles.get(s.author_id)?.full_name),
     author_bio: profiles.get(s.author_id)?.bio || "",
   }));
 });
