@@ -1,3 +1,4 @@
 - [x] Add an admin-managed editorial directory with portrait uploads.
 - [x] Show active editors and their sections on About Us.
 - [x] Verify admin management, public display, and project checks.
+- [ ] Add bold and color formatting to editorial and contributor writing fields, and preserve it in public views.
